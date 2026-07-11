@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+output
+static-server.log
+tsconfig.tsbuildinfo
+tmp_drive_test.png
+app.js
+index.html
+styles.css

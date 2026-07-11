@@ -1,0 +1,13 @@
+.next/
+node_modules/
+out/
+.env*.local
+npm-debug.log*
+*.log
+tsconfig.tsbuildinfo
+output/
+tmp_drive_test.png
+app.js
+index.html
+styles.css
+public/videos/*.mp4
