@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Play } from "lucide-react";
 import type { Company } from "@/lib/companies";
 
@@ -8,7 +9,11 @@ export function VideoTile({
   video: Company["videos"][number];
 }) {
   return (
-    <article className="min-w-[150px] overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <Link
+      className="block min-w-[150px] overflow-hidden rounded-lg border border-slate-200 bg-white"
+      href={video.url}
+      target="_blank"
+    >
       <div className="relative h-48 bg-slate-100">
         <Image
           alt={`${video.title}のサムネイル`}
@@ -33,6 +38,6 @@ export function VideoTile({
           {video.title}
         </h3>
       </div>
-    </article>
+    </Link>
   );
 }
