@@ -60,9 +60,9 @@ pres.addSection({ title: "はじめに" });
   for (let i = 0; i < 6; i++) {
     s.addShape(pres.shapes.OVAL, { x: 6.2 + i * 0.55, y: 4.3 - (i % 2) * 0.25, w: 1.4, h: 1.4, fill: { color: TEAL, transparency: 70 + i * 4 }, line: { color: TEAL, transparency: 100 } });
   }
-  T(s, "ご提案", { x: 0.6, y: 1.0, w: 6, h: 0.4, fontSize: 16, color: AMBER, bold: true });
-  T(s, "ホームページ制作 × SNS運用で\n「見つけてもらう」から「選ばれる」へ", { x: 0.6, y: 1.5, w: 8.6, h: 1.6, fontSize: 32, bold: true, color: WHITE });
-  T(s, "運用実績 ／ 業界事例 ／ 制作・運用プラン ／ スケジュール", { x: 0.6, y: 3.3, w: 8, h: 0.4, fontSize: 14, color: "CADCFC" });
+  T(s, "公開1日で16万再生の実績", { x: 0.6, y: 1.0, w: 6, h: 0.4, fontSize: 16, color: AMBER, bold: true });
+  T(s, "3Dストーリー動画で、お店のPRを\n「最後まで見られる物語」に", { x: 0.6, y: 1.5, w: 8.6, h: 1.6, fontSize: 32, bold: true, color: WHITE });
+  T(s, "ホームページ制作 × SNS運用のご提案 ｜ 村上忍者", { x: 0.6, y: 3.3, w: 8, h: 0.4, fontSize: 14, color: "CADCFC" });
   T(s, "2026年11月29日", { x: 0.6, y: 4.7, w: 4, h: 0.3, fontSize: 12, color: "CADCFC" });
   s.addNotes("本日はホームページ制作とSNS運用をセットでご提案します。結論から言うと、SNSで見つけてもらい、ホームページで信頼してもらい、問い合わせ・応募につなげる一本の導線をつくる、という提案です。");
 }
@@ -112,13 +112,13 @@ pres.addSection({ title: "実績と調査" });
 
 // ===== 4. 実績：村上忍者 =====
 {
-  const s = content("運用実績：村上忍者（CrewBridge 船員採用支援）", "実績と調査");
-  T(s, "Instagram @murakami_ninnzya ／ 船会社を動画で探せる採用サービス", { x: 0.5, y: 1.0, w: 9, h: 0.3, fontSize: 13, color: MUTED });
+  const s = content("実績：Blenderの3D動画が1日で16万再生", "実績と調査");
+  T(s, "Instagram @murakami_ninnzya ／ Blenderで作った3Dストーリー動画3本を公開", { x: 0.5, y: 1.0, w: 9, h: 0.3, fontSize: 13, color: MUTED });
   const stats = [
-    ["63.7万", "過去30日の閲覧数"],
+    ["16万", "3D動画・公開1日"],
+    ["10万", "3D動画2本目・1日"],
     ["127万", "1本の最高再生数"],
-    ["7,974", "フォロワー"],
-    ["224", "投稿数"],
+    ["63.7万", "過去30日の閲覧数"],
   ];
   stats.forEach(([big, label], i) => {
     const col = i % 2, row = Math.floor(i / 2);
@@ -135,7 +135,7 @@ pres.addSection({ title: "実績と調査" });
     valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, catAxisOrientation: "maxMin",
   });
   T(s, "出典：Instagramインサイト（2026年11月29日時点）", { x: 0.5, y: 5.0, w: 8, h: 0.3, fontSize: 10, color: MUTED });
-  s.addNotes("自分で運用している村上忍者のアカウントです。船員採用支援のCrewBridgeとして発信していて、過去30日で63.7万回見られています。固定しているリールは127万回、89万回、61.2万回再生されています。フォロワー数より、どれだけ見られているかを見てください。");
+  s.addNotes("村上忍者のアカウントです。Blenderで作った3Dストーリー動画が、公開1日で16万再生、10万再生を出しました。固定しているリールは127万回、89万回、61.2万回再生されています。この作り方を、お店のPRに使います。");
 }
 
 // ===== 4b. 伸びている理由と運用アカウント =====
@@ -153,37 +153,31 @@ pres.addSection({ title: "実績と調査" });
     T(s, h, { x: 1.2, y, w: 2.4, h: 0.7, fontSize: 15, bold: true, valign: "middle" });
     T(s, b, { x: 3.5, y, w: 3.0, h: 0.7, fontSize: 12, color: MUTED, valign: "middle" });
   });
-  card(s, 6.8, 1.3, 2.7, 3.5, LIGHT);
-  T(s, "運用中のアカウント", { x: 7.0, y: 1.45, w: 2.4, h: 0.35, fontSize: 14, bold: true, color: NAVY });
-  const accts = ["murakami_ninnzya", "murakami.ninnzya", "Threads 村上忍者", "kumamoto.bukken.labo", "amasan_toba"];
-  accts.forEach((a, i) => {
-    const y = 1.95 + i * 0.52;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.0, y, w: 2.3, h: 0.42, rectRadius: 0.06, fill: { color: WHITE }, line: { color: "D5E0E8" } });
-    T(s, a, { x: 7.1, y, w: 2.15, h: 0.42, fontSize: 11, valign: "middle" });
-  });
-  T(s, "この型を、御社のSNSとホームページにそのまま使います", { x: 0.5, y: 4.75, w: 6.2, h: 0.4, fontSize: 14, bold: true, color: NAVY });
+  card(s, 6.8, 1.3, 2.7, 3.5, NAVY);
+  T(s, "お店のPRに使うと", { x: 7.0, y: 1.5, w: 2.4, h: 0.35, fontSize: 14, bold: true, color: AMBER });
+  T(s, "お店のこだわりを\n数十秒の物語に", { x: 7.0, y: 2.0, w: 2.4, h: 0.9, fontSize: 17, bold: true, color: WHITE });
+  T(s, "商品の説明ではなく、続きが気になるストーリーで最後まで見てもらう", { x: 7.0, y: 3.1, w: 2.35, h: 1.4, fontSize: 12, color: "CADCFC" });
+  T(s, "この型で、お店のPRストーリーを作ります", { x: 0.5, y: 4.75, w: 6.2, h: 0.4, fontSize: 14, bold: true, color: NAVY });
 }
 
-// ===== 5. 参考アカウント調査（業界事例） =====
+// ===== 5. お店PRストーリー動画 =====
 {
-  const s = content("参考：同じ業界の他アカウント事例", "実績と調査");
-  const cases = [
-    ["東幸海運（神戸）", "YouTube", "1万人+", "登録者／総再生300万回", "船上の日常を160本以上公開。学校や就職機関の資料映像にも使われる"],
-    ["日本船主協会", "TikTok", "2025.11", "公式アカウント開設", "YouTube・X・Instagramに加え、若年層との接点を強化"],
-    ["STU48 × 内航海運", "YouTube", "コラボ", "アイドルが乗船体験", "日本内航海運組合総連合会と連携し、船員の魅力を発信"],
+  const s = content("ご提案の中心：お店のPRを3Dストーリー動画に", "実績と調査");
+  const steps = [
+    ["話を聞く", "お店のこだわりと、来てほしいお客さんを聞く"],
+    ["物語にする", "冒頭の一言と、数十秒の筋書きを作る"],
+    ["3Dで動かす", "Blenderでキャラクターと場面を作る"],
+    ["届ける", "SNSに投稿し、ホームページにも載せる"],
   ];
-  cases.forEach(([name, media, big, bigLabel, body], i) => {
-    const x = 0.5 + i * 3.1;
-    card(s, x, 1.3, 2.8, 3.2, LIGHT);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.25, y: 1.5, w: 1.1, h: 0.32, rectRadius: 0.08, fill: { color: NAVY }, line: { color: NAVY } });
-    T(s, media, { x: x + 0.25, y: 1.5, w: 1.1, h: 0.32, fontSize: 11, bold: true, color: WHITE, align: "center", valign: "middle" });
-    T(s, name, { x: x + 0.25, y: 1.95, w: 2.4, h: 0.35, fontSize: 15, bold: true });
-    T(s, big, { x: x + 0.25, y: 2.35, w: 2.4, h: 0.65, fontSize: 30, bold: true, color: TEAL });
-    T(s, bigLabel, { x: x + 0.25, y: 3.0, w: 2.4, h: 0.3, fontSize: 12, color: MUTED });
-    T(s, body, { x: x + 0.25, y: 3.4, w: 2.35, h: 1.3, fontSize: 12 });
+  steps.forEach(([h, b], i) => {
+    const x = 0.5 + i * 2.3;
+    card(s, x, 1.4, 2.1, 2.6, LIGHT);
+    circleNum(s, x + 0.2, 1.6, i + 1, i === 2 ? AMBER : TEAL);
+    T(s, h, { x: x + 0.2, y: 2.3, w: 1.8, h: 0.4, fontSize: 17, bold: true });
+    T(s, b, { x: x + 0.2, y: 2.8, w: 1.75, h: 1.0, fontSize: 12, color: MUTED });
   });
-  T(s, "出典：LOGISTICS TODAY、マイナビニュース、各社公開情報", { x: 0.5, y: 4.75, w: 8, h: 0.3, fontSize: 10, color: MUTED });
-  s.addNotes("同じ業界でも、日常をそのまま見せる動画が採用や認知に効いています。特に東幸海運は登録者1万人、総再生300万回で、学校の授業の資料にも使われています。");
+  T(s, "1本の動画を、SNSとホームページの両方で使う", { x: 0.5, y: 4.3, w: 9, h: 0.4, fontSize: 16, bold: true, color: NAVY });
+  s.addNotes("提案の中心は、お店のPRを3Dストーリー動画にすることです。話を聞いて、物語にして、Blenderで3Dにして、SNSとホームページの両方に載せます。");
 }
 
 // ===== 6. 調査から分かったこと =====
@@ -212,7 +206,7 @@ pres.addSection({ title: "ご提案内容" });
   // 左：ページ構成
   card(s, 0.5, 1.3, 4.3, 3.7, LIGHT);
   T(s, "ページ構成（例）", { x: 0.75, y: 1.45, w: 3.8, h: 0.35, fontSize: 16, bold: true, color: NAVY });
-  const pages = ["トップ（動画で第一印象）", "サービス・事業紹介", "実績・お客様の声", "スタッフ紹介・1日の流れ", "料金・よくある質問", "お問い合わせ／LINE"];
+  const pages = ["トップ（アニメーションで第一印象）", "実績（再生数を数字で見せる）", "お店のPRストーリー動画", "サービス紹介", "ご依頼の流れ", "お問い合わせ／Instagram"];
   pages.forEach((p, i) => {
     const y = 1.95 + i * 0.5;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.75, y, w: 3.8, h: 0.4, rectRadius: 0.06, fill: { color: WHITE }, line: { color: "D5E0E8" } });
@@ -221,7 +215,7 @@ pres.addSection({ title: "ご提案内容" });
   // 右：こだわり
   T(s, "つくりのポイント", { x: 5.2, y: 1.4, w: 4.3, h: 0.35, fontSize: 16, bold: true, color: NAVY });
   const pts = [
-    ["スマホ最優先", "SNSから来る人の大半はスマホ"],
+    ["動くホームページ", "アニメーションで目を引く"],
     ["SNS動画を埋め込み", "投稿がそのままHPの中身になる"],
     ["連絡まで3タップ", "ボタン固定・LINE連携で迷わせない"],
     ["自社で更新できる", "お知らせ・実績を簡単に追加"],
@@ -273,25 +267,6 @@ pres.addSection({ title: "ご提案内容" });
   T(s, "毎月レポートで3段階の数字を共有し、次月の企画に反映します", { x: 0.5, y: 4.65, w: 9, h: 0.35, fontSize: 14, bold: true, color: NAVY });
 }
 
-// ===== 10. 費用の目安 =====
-{
-  const s = content("費用の目安（一般的な相場）", "ご提案内容");
-  const blocks = [
-    ["ホームページ制作", "10万〜20万円", "〜5ページ程度の場合", "制作会社・内容により変動"],
-    ["SNS運用代行", "月10万〜50万円", "月額・最低3〜6か月が一般的", "10万円以下は簡易運用が中心"],
-  ];
-  blocks.forEach(([h, big, sub, note], i) => {
-    const x = 0.5 + i * 4.6;
-    card(s, x, 1.3, 4.4, 2.9, LIGHT);
-    T(s, h, { x: x + 0.3, y: 1.5, w: 3.8, h: 0.4, fontSize: 17, bold: true, color: NAVY });
-    T(s, big, { x: x + 0.3, y: 2.05, w: 3.9, h: 0.8, fontSize: 32, bold: true, color: TEAL });
-    T(s, sub, { x: x + 0.3, y: 2.95, w: 3.8, h: 0.35, fontSize: 14 });
-    T(s, note, { x: x + 0.3, y: 3.4, w: 3.8, h: 0.35, fontSize: 12, color: MUTED });
-  });
-  T(s, "セットでのお見積りは、ページ数・投稿本数を決めたうえでご提示します", { x: 0.5, y: 4.45, w: 9, h: 0.35, fontSize: 14, bold: true, color: NAVY });
-  T(s, "出典：ランサーズ掲載プラン例、アイミツ「SNS運用代行の費用相場」", { x: 0.5, y: 4.75, w: 8, h: 0.3, fontSize: 10, color: MUTED });
-}
-
 // ===== 11. スケジュール =====
 pres.addSection({ title: "進め方" });
 {
@@ -316,11 +291,11 @@ pres.addSection({ title: "進め方" });
 // ===== 12. 次のステップ =====
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "進め方" });
-  T(s, "次のステップ", { x: 0.6, y: 0.6, w: 8, h: 0.6, fontSize: 30, bold: true, color: WHITE });
+  T(s, "ホームページとSNS運用、お任せください", { x: 0.6, y: 0.6, w: 8.8, h: 0.6, fontSize: 25, bold: true, color: WHITE });
   const steps = [
-    "目的とターゲット（誰に・何をしてほしいか）を決める",
-    "村上忍者の型をもとに、発信内容を一緒に決める",
-    "ページ数・投稿本数を決めて、お見積りをご提示",
+    "お店のこだわりと、来てほしいお客さんを聞かせてください",
+    "1本目のストーリー動画の案をお出しします",
+    "ホームページとSNS運用の内容を決めて、スタート",
   ];
   steps.forEach((t, i) => {
     const y = 1.6 + i * 0.95;
