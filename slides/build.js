@@ -62,7 +62,7 @@ pres.addSection({ title: "はじめに" });
   }
   T(s, "ご提案", { x: 0.6, y: 1.0, w: 6, h: 0.4, fontSize: 16, color: AMBER, bold: true });
   T(s, "ホームページ制作 × SNS運用で\n「見つけてもらう」から「選ばれる」へ", { x: 0.6, y: 1.5, w: 8.6, h: 1.6, fontSize: 32, bold: true, color: WHITE });
-  T(s, "参考アカウント調査 ／ 導線設計 ／ 制作・運用プラン ／ スケジュール", { x: 0.6, y: 3.3, w: 8, h: 0.4, fontSize: 14, color: "CADCFC" });
+  T(s, "運用実績 ／ 業界事例 ／ 制作・運用プラン ／ スケジュール", { x: 0.6, y: 3.3, w: 8, h: 0.4, fontSize: 14, color: "CADCFC" });
   T(s, "2026年11月29日", { x: 0.6, y: 4.7, w: 4, h: 0.3, fontSize: 12, color: "CADCFC" });
   s.addNotes("本日はホームページ制作とSNS運用をセットでご提案します。結論から言うと、SNSで見つけてもらい、ホームページで信頼してもらい、問い合わせ・応募につなげる一本の導線をつくる、という提案です。");
 }
@@ -90,9 +90,9 @@ pres.addSection({ title: "はじめに" });
 }
 
 // ===== 3. よくある課題 =====
-pres.addSection({ title: "現状と調査" });
+pres.addSection({ title: "実績と調査" });
 {
-  const s = content("よくある課題：発信しているのに成果につながらない", "現状と調査");
+  const s = content("よくある課題：発信しているのに成果につながらない", "実績と調査");
   const items = [
     ["ホームページが古い・スマホで見づらい", "SNSから来た人がすぐ離脱してしまう"],
     ["SNSの投稿が不定期・ネタ切れ", "フォロワーが増えず、更新が止まる"],
@@ -110,37 +110,63 @@ pres.addSection({ title: "現状と調査" });
   });
 }
 
-// ===== 4. 参考アカウント調査（村上忍者） =====
+// ===== 4. 実績：村上忍者 =====
 {
-  const s = content("参考アカウント調査①：村上忍者", "現状と調査");
-  card(s, 0.5, 1.3, 4.3, 3.7, LIGHT);
-  T(s, "アカウント概要", { x: 0.75, y: 1.5, w: 3.8, h: 0.35, fontSize: 16, bold: true, color: NAVY });
-  const rows = [["媒体", "【要記入】"], ["フォロワー", "【要記入】"], ["投稿頻度", "【要記入】"], ["主な投稿", "【要記入】"]];
-  s.addTable(rows.map(([k, v]) => [
-    { text: k, options: { bold: true, color: MUTED, fontSize: 13 } },
-    { text: v, options: { color: INK, fontSize: 13 } },
-  ]), { x: 0.75, y: 2.0, w: 3.8, colW: [1.3, 2.5], rowH: 0.5, border: { type: "solid", color: "D5E0E8", pt: 0.75 }, fill: { color: WHITE }, valign: "middle" });
-  T(s, "※ 当日アカウント画面を見ながら記入", { x: 0.75, y: 4.4, w: 3.8, h: 0.3, fontSize: 11, color: MUTED });
+  const s = content("運用実績：村上忍者（CrewBridge 船員採用支援）", "実績と調査");
+  T(s, "Instagram @murakami_ninnzya ／ 船会社を動画で探せる採用サービス", { x: 0.5, y: 1.0, w: 9, h: 0.3, fontSize: 13, color: MUTED });
+  const stats = [
+    ["63.7万", "過去30日の閲覧数"],
+    ["127万", "1本の最高再生数"],
+    ["7,974", "フォロワー"],
+    ["224", "投稿数"],
+  ];
+  stats.forEach(([big, label], i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = 0.5 + col * 2.2, y = 1.5 + row * 1.7;
+    card(s, x, y, 2.0, 1.5, i === 0 ? NAVY : LIGHT);
+    T(s, big, { x: x + 0.15, y: y + 0.2, w: 1.75, h: 0.7, fontSize: 30, bold: true, color: i === 0 ? WHITE : TEAL });
+    T(s, label, { x: x + 0.15, y: y + 0.95, w: 1.75, h: 0.35, fontSize: 12, color: i === 0 ? "CADCFC" : MUTED });
+  });
+  s.addChart(pres.charts.BAR, [{ name: "再生数（万回）", labels: ["案件05", "案件12", "固定③"], values: [127, 89, 61.2] }], {
+    x: 5.0, y: 1.4, w: 4.5, h: 3.4, barDir: "bar",
+    showTitle: true, title: "固定投稿リールの再生数（万回）", titleFontSize: 13, titleColor: INK, titleFontFace: "+mn-lt",
+    chartColors: [TEAL], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 12, dataLabelColor: INK, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0.#",
+    catAxisLabelColor: MUTED, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true,
+    valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, catAxisOrientation: "maxMin",
+  });
+  T(s, "出典：Instagramインサイト（2026年11月29日時点）", { x: 0.5, y: 5.0, w: 8, h: 0.3, fontSize: 10, color: MUTED });
+  s.addNotes("自分で運用している村上忍者のアカウントです。船員採用支援のCrewBridgeとして発信していて、過去30日で63.7万回見られています。固定しているリールは127万回、89万回、61.2万回再生されています。フォロワー数より、どれだけ見られているかを見てください。");
+}
 
-  T(s, "見るべきポイント", { x: 5.2, y: 1.4, w: 4.3, h: 0.35, fontSize: 16, bold: true, color: NAVY });
+// ===== 4b. 伸びている理由と運用アカウント =====
+{
+  const s = content("なぜ伸びたのか：村上忍者の発信の型", "実績と調査");
   const pts = [
-    ["キャラ・世界観", "一目で誰か分かる「忍者」のような強い個性"],
-    ["冒頭2秒", "スクロールを止めるつかみの作り方"],
-    ["シリーズ化", "毎回同じ型でネタ切れを防ぐ"],
-    ["プロフィール導線", "リンク先（HP・LINE）への誘導"],
+    ["一言で止める", "「吊り荷の下に、手。」「3秒後……この目は、」冒頭の短い一言でスクロールを止める"],
+    ["シリーズ化", "「案件05」「案件12」と番号を付け、続きを見たくなる型にする"],
+    ["リアル × 3Dキャラ", "船内の実写と3Dキャラを組み合わせ、怖い場面も見やすく伝える"],
+    ["HPへ誘導", "プロフィールのリンクで、船会社の掲載ページ（HP）へ誘導"],
   ];
   pts.forEach(([h, b], i) => {
-    const y = 1.9 + i * 0.78;
-    circleNum(s, 5.2, y, i + 1, TEAL);
-    T(s, h, { x: 5.85, y: y - 0.02, w: 3.7, h: 0.3, fontSize: 14, bold: true });
-    T(s, b, { x: 5.85, y: y + 0.28, w: 3.7, h: 0.3, fontSize: 12, color: MUTED });
+    const y = 1.3 + i * 0.85;
+    circleNum(s, 0.5, y + 0.1, i + 1, TEAL);
+    T(s, h, { x: 1.2, y, w: 2.4, h: 0.7, fontSize: 15, bold: true, valign: "middle" });
+    T(s, b, { x: 3.5, y, w: 3.0, h: 0.7, fontSize: 12, color: MUTED, valign: "middle" });
   });
-  s.addNotes("村上忍者のアカウントは、事前のWeb検索では特定できなかったため、数値は当日画面を見ながら記入します。見るポイントはキャラクター性、冒頭のつかみ、シリーズ化、プロフィールからの導線の4つです。");
+  card(s, 6.8, 1.3, 2.7, 3.5, LIGHT);
+  T(s, "運用中のアカウント", { x: 7.0, y: 1.45, w: 2.4, h: 0.35, fontSize: 14, bold: true, color: NAVY });
+  const accts = ["murakami_ninnzya", "murakami.ninnzya", "Threads 村上忍者", "kumamoto.bukken.labo", "amasan_toba"];
+  accts.forEach((a, i) => {
+    const y = 1.95 + i * 0.52;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.0, y, w: 2.3, h: 0.42, rectRadius: 0.06, fill: { color: WHITE }, line: { color: "D5E0E8" } });
+    T(s, a, { x: 7.1, y, w: 2.15, h: 0.42, fontSize: 11, valign: "middle" });
+  });
+  T(s, "この型を、御社のSNSとホームページにそのまま使います", { x: 0.5, y: 4.75, w: 6.2, h: 0.4, fontSize: 14, bold: true, color: NAVY });
 }
 
 // ===== 5. 参考アカウント調査（業界事例） =====
 {
-  const s = content("参考アカウント調査②：業界のSNS活用事例", "現状と調査");
+  const s = content("参考：同じ業界の他アカウント事例", "実績と調査");
   const cases = [
     ["東幸海運（神戸）", "YouTube", "1万人+", "登録者／総再生300万回", "船上の日常を160本以上公開。学校や就職機関の資料映像にも使われる"],
     ["日本船主協会", "TikTok", "2025.11", "公式アカウント開設", "YouTube・X・Instagramに加え、若年層との接点を強化"],
@@ -162,7 +188,7 @@ pres.addSection({ title: "現状と調査" });
 
 // ===== 6. 調査から分かったこと =====
 {
-  const s = content("調査から分かった「伸びるアカウント」の共通点", "現状と調査");
+  const s = content("実績と調査から分かった「伸びる」共通点", "実績と調査");
   s.addShape(pres.shapes.OVAL, { x: 0.6, y: 1.5, w: 2.8, h: 2.8, fill: { color: NAVY }, line: { color: NAVY } });
   T(s, "リアルな\n日常 ×\nキャラ", { x: 0.6, y: 1.5, w: 2.8, h: 2.8, fontSize: 24, bold: true, color: WHITE, align: "center", valign: "middle" });
   const pts = [
@@ -293,7 +319,7 @@ pres.addSection({ title: "進め方" });
   T(s, "次のステップ", { x: 0.6, y: 0.6, w: 8, h: 0.6, fontSize: 30, bold: true, color: WHITE });
   const steps = [
     "目的とターゲット（誰に・何をしてほしいか）を決める",
-    "参考にしたいアカウント（村上忍者 ほか）を一緒に確認",
+    "村上忍者の型をもとに、発信内容を一緒に決める",
     "ページ数・投稿本数を決めて、お見積りをご提示",
   ];
   steps.forEach((t, i) => {
