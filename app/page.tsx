@@ -126,6 +126,23 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <section className="px-4 py-5">
+        <Link
+          className="flex items-center justify-between rounded-lg bg-navy-900 p-4 text-white"
+          href="/for-companies"
+        >
+          <span>
+            <span className="block text-[11px] font-black text-signal-yellow">
+              船会社の採用ご担当者さまへ
+            </span>
+            <span className="mt-1 block text-sm font-black">
+              採用動画の制作・掲載について
+            </span>
+          </span>
+          <ArrowRight className="h-5 w-5 text-signal-yellow" />
+        </Link>
+      </section>
     </AppShell>
   );
 }
