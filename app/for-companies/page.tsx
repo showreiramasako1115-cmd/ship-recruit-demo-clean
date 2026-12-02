@@ -48,34 +48,34 @@ const offers = [
 
 const plans = [
   {
-    name: "お試しプラン",
-    price: "初回 5万円",
-    note: "まずは1本で反応を見たい会社様へ",
-    items: ["採用ショート動画 1本", "カタログ掲載 3か月", "クリック数レポート"],
+    name: "実績づくりモニター",
+    price: "0円（先着3社）",
+    note: "社名と動画を実績として紹介させていただける会社様へ",
+    items: ["採用ショート動画 1本", "カタログ掲載（無料）", "再生・クリック数レポート"],
     highlight: false,
   },
   {
-    name: "採用スタートプラン",
-    price: "初期 15万円 ＋ 月額 3万円",
-    note: "いちばん選ばれる想定のプラン",
+    name: "1本ずつ",
+    price: "1本 1万円",
+    note: "必要なときに必要な分だけ",
     items: [
-      "採用ショート動画 3本（初期）",
-      "毎月 動画2本 追加制作",
-      "カタログ掲載・会社ページ作成",
-      "インスタ投稿代行（月4回）",
-      "月1回 反応レポート",
+      "15〜60秒の縦型動画",
+      "ナレーション・字幕込み",
+      "修正1回まで",
+      "カタログ掲載は無料",
     ],
     highlight: true,
   },
   {
-    name: "しっかり採用プラン",
-    price: "初期 30万円 ＋ 月額 6万円",
-    note: "採用ページ（ホームページ）もまとめて整えたい会社様へ",
+    name: "毎月おまかせ",
+    price: "月 2万円（動画2本）",
+    note: "インスタの更新も止めたくない会社様へ",
     items: [
-      "スタートプランの内容すべて",
-      "採用専用ホームページ制作",
-      "毎月 動画4本 追加制作",
-      "インスタ投稿代行（月8回）",
+      "毎月 採用ショート動画 2本",
+      "御社インスタへの投稿代行",
+      "カタログ掲載は無料",
+      "月1回 反応レポート",
+      "いつでも解約OK",
     ],
     highlight: false,
   },
@@ -219,7 +219,7 @@ export default function ForCompaniesPage() {
 
       <section className="px-4 py-5">
         <div className="rounded-lg bg-navy-900 p-5 text-white">
-          <h2 className="text-lg font-black">まずは1本、試してみませんか</h2>
+          <h2 className="text-lg font-black">掲載は無料。動画は1本1万円から</h2>
           <p className="mt-2 text-xs font-bold leading-6 text-white/80">
             三重県鳥羽市から、AI動画とホームページでお店・会社の魅力を発信しています。
             インスタ {contactInstagramHandle} へお気軽にDMください。
