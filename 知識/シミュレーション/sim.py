@@ -47,50 +47,55 @@ class Plan:
     all_up: bool = False            # 月2万円は入口だけにして、1年のうちに全部の客を上の商品（年60〜100万円）に上げる作りにする
     assoc_channel: bool = False     # どの業種でも、先にその業種の団体と組み、団体から会員の会社に広めてもらう
     capital_early: bool = False     # 「5社・上の商品・毎日動く人」がそろったら、すぐ外のお金を探す（年商1,000万円を待たない）
+    fix: tuple = ()                 # 見積もりの幅を、1つの数字に固定する時に使う（例：(("inq", 0.5),)）
     more_industries: bool = False   # 船・港・物流・建設で止めず、介護・製造など人が足りない現場の仕事へ広げる
 
 
 def one_run(plan: Plan, rnd: random.Random):
     R = rnd.random
     u = rnd.uniform
+    fx = dict(plan.fix)
+
+    def d(name, lo, hi):
+        return fx[name] if name in fx else u(lo, hi)
 
     # ====== まわりの人の性格を引く（1回の世界） ======
     # 勤め先。根っこ：副業を進んで認める会社は約12％（東京商工リサーチ 2025年12月）。小さい会社は決まりなしで話し合いが多い（日本政策金融公庫 2024）。
     # 船員は求人倍率 4.97倍（国交省 2025年）で、会社は辞められたくない。→「よい／届ければよい／話せばよい」を合わせて 40〜70％と置く。
-    emp_p = u(0.40, 0.70) + (0.10 if plan.emp_second_road else 0.0)
+    emp_p = d("emp", 0.40, 0.70) + (0.10 if plan.emp_second_road else 0.0)
     emp_ok = R() < emp_p
     emp_fix_q = 0.22 if plan.emp_second_road else 0.08   # だめだった時、3か月ごとに話がまとまる割合
     # 船内の写真
-    photo_ok = R() < u(0.40, 0.75)
+    photo_ok = R() < d("photo", 0.40, 0.75)
     quality = 1.0 if photo_ok else (0.85 if plan.photo_second_road else 0.60)
     # 役所。届出が軽い 85％、重い 15％（重いと、お金をもらえる月が遅れる）
     paid_from = 2 if R() < 0.85 else rnd.randint(6, 10)
     # 団体。動画は頼まれている（3月に出す）。紹介が出るかは 45〜80％
     assoc_month = 3 if R() < 0.85 else rnd.randint(4, 6)
-    assoc_intro = R() < u(0.45, 0.80)
+    assoc_intro = R() < d("assoc", 0.45, 0.80)
     # 社長。根っこ：江副は1日12社回って決まるのは約1割。本人が聞いた社長は「実績があれば1本1万円なら」。
-    cold_p = u(0.05, 0.15)      # 知らない会社が「無料なら」と言う割合
-    warm_p = u(0.30, 0.60)      # 団体から紹介された会社が言う割合
+    cold_p = d("cold", 0.05, 0.15)      # 知らない会社が「無料なら」と言う割合
+    warm_p = d("warm", 0.30, 0.60)      # 団体から紹介された会社が言う割合
     # 若い人。動画2本で30日のうちに問い合わせが1件でも出る割合（根っこ薄い。幅を広く）
-    inq_p = u(0.15, 0.50) * quality
-    pay_yes = u(0.30, 0.60)     # 問い合わせが出た会社が月2万円を払う割合
+    inq_p = d("inq", 0.15, 0.50) * quality
+    pay_yes = d("pay", 0.30, 0.60)     # 問い合わせが出た会社が月2万円を払う割合
     pay_no = 0.03
     churn_m = u(0.015, 0.040)   # 払う会社が毎月やめる割合
-    r5 = u(0.08, 0.25)          # 月5万円の商品に「うん」と言う割合。根っこ：26年12月は「月3万円は高い」と全員が言った
+    r5 = d("r5", 0.08, 0.25)          # 月5万円の商品に「うん」と言う割合。根っこ：26年12月は「月3万円は高い」と全員が言った
     # 本人。船に乗る月の割合（未確認）と、止まってしまう割合
-    sea_frac = u(0.30, 0.60)
+    sea_frac = d("sea", 0.30, 0.60)
     sea_factor = 0.70 if plan.sea_prep else 0.30
-    quit_h = u(0.004, 0.015) * (0.65 if plan.family_in_dec else 1.0)
+    quit_h = d("quit", 0.004, 0.015) * (0.65 if plan.family_in_dec else 1.0)
     # 仲間の候補1人が「やる」と言う割合。根っこ：南は70人に会って1人（社長の右腕の場合）。売上の3割を渡す営業の仲間は、もう少しやさしいと置く
-    partner_p = u(1 / 40, 1 / 12)
+    partner_p = d("partner", 1 / 40, 1 / 12)
     group_p1 = u(0.05, 0.15)    # 団体・市が「まとめて払う」と言う割合（問い合わせが出た会社が1社）
     group_p2 = u(0.10, 0.30)    # 同（2社以上）
     execq = rnd.lognormvariate(0, 0.35)   # 大きくする時の腕（回ごとにちがう）
     # 遠い年の作り方は「やれば必ず効く」とは置かない。効く世界かどうかを毎回引く。
     # 「全部の客が上の商品に上がる」世界は 15〜40％（根っこ：26年12月は月3万円でも全員が「高い」と言った）
-    up_ok = plan.all_up and R() < u(0.15, 0.40)
+    up_ok = plan.all_up and R() < d("up", 0.15, 0.40)
     # 団体が会員に広めてくれる業種の割合は 20〜70％
-    chan = u(0.20, 0.70) if plan.assoc_channel else 0.0
+    chan = d("chan", 0.20, 0.70) if plan.assoc_channel else 0.0
 
     # ====== 1段目：2027年1月〜2028年12月（月ごと） ======
     warm = 0
